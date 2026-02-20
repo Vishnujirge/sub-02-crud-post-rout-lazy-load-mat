@@ -1,0 +1,10 @@
+.snackbar-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #fff;
+}
+
+mat-progress-bar {
+  height: 4px;
+}

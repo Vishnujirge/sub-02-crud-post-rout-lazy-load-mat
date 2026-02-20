@@ -1,0 +1,85 @@
+<h1 class="font-weight-bold"></h1>
+<div class="card mt-5 bg-dark text-white">
+  <div class="card-body">
+    <h4
+      class="fw-bold text-center mb-4"
+      [ngClass]="isInEditMode ? 'text-success' : 'text-primary'"
+    >
+      {{ isInEditMode ? "Update Todo" : "Add Todo" }}
+      <!-- {{ isInEditMode ? "Update Mode" : "Add Mode" }} -->
+    </h4>
+
+    <form #todoForm="ngForm" (ngSubmit)="onTodoSubmit()">
+      <div class="form-group">
+        <label for="todoItem">TodoItem</label>
+        <input
+          type="text"
+          class="form-control"
+          name="todoItem"
+          id="todoItem"
+          #todo="ngModel"
+          ngModel
+          required
+        />
+        <small
+          class="text-danger"
+          *ngIf="todo.touched && todo.hasError('required')"
+        >
+          Todo item is required</small>
+      </div>
+      <button
+        *ngIf="!isInEditMode"
+        class="btn btn-primary btn-sm w-100 mt-4 add-btn"
+        [disabled]="todoForm.invalid"
+      >
+        <!-- {{ isInEditMode ? "Update_todo" : "Add_Todo" }} -->
+        Add_Todo
+      </button>
+
+      <button
+        type="button"
+        *ngIf="isInEditMode"
+        class="btn btn-success btn-sm w-100 mt-4"
+      >
+        Update
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ================ -->
+<!-- 
+<div class="card mt-5 bg-dark text-white">
+  <div class="card-body">
+    <form #todoItem="ngForm" (ngSubmit)="onAddTodo(todoItem)">
+      <div class="form-group">
+        <label for="todoItem">Todo Item</label>
+
+        <input
+          type="text"
+          class="form-control"
+          name="todoItem"
+          id="todoItem"
+          ngModel
+          required
+          #todo="ngModel"
+        />
+
+        <small class="text-danger" *ngIf="todo.touched && todo.invalid">
+          Todo item is required
+        </small>
+      </div>
+
+      <button
+        class="btn btn-primary btn-sm w-100 mt-4"
+        [disabled]="todoItem.invalid"
+      >
+        Add
+      </button>
+
+      <button type="button" class="btn btn-success btn-sm w-100 mt-2 d-none">
+        Update
+      </button>
+    </form>
+  </div>
+</div> -->

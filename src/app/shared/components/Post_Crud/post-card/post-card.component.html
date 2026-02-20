@@ -1,0 +1,12 @@
+<div class="card bg-dark mt-4 text-white" *ngFor="let card of postArr">
+  <div class="card-header">
+    <h1>{{ card.title }}</h1>
+  </div>
+  <div class="card-body">
+    <h4>{{ card.content }}</h4>
+  </div>
+  <div class="card-footer d-flex justify-content-between">
+    <button class="btn btn-primary" (click)="onEdit(card)">Edit</button>
+    <button class="btn btn-danger" (click)="onRemove(card.id)">Remove</button>
+  </div>
+</div>

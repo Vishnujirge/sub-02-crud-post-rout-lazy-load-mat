@@ -1,0 +1,35 @@
+<!-- <p>{{ msg || "Are yo sure , you want to remove data" }}</p>
+
+<div class="d-flex justify-content-between">
+  <button (click)="onClose(true)" mat-raised-button color="warn">Yes</button>
+  <button (click)="onClose(false)" mat-raised-button color="primary">No</button>
+</div> -->
+
+
+<div class="confirm-wrapper">
+  <div class="icon">⚠️</div>
+
+  <h2 class="title">Confirm Delete</h2>
+
+  <p class="message">
+    {{ msg || "Are you sure you want to remove this data?" }}
+  </p>
+
+  <div class="action-btns">
+    <button
+      mat-raised-button
+      color="warn"
+      (click)="onClose(true)"
+    >
+      Delete
+    </button>
+
+    <button
+      mat-stroked-button
+      color="primary"
+      (click)="onClose(false)"
+    >
+      Cancel
+    </button>
+  </div>
+</div>

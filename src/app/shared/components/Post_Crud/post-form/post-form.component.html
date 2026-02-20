@@ -1,0 +1,45 @@
+<div class="card bg-dark text-white">
+  <div class="card-body">
+    <form #postForm="ngForm" (ngSubmit)="onPostSubmit()">
+      <div class="form-group">
+        <label for="postTitle">PostTitle</label>
+        <input
+          type="text"
+          name="title"
+          ngModel
+          class="form-control mb-2"
+          id="postTitle"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="postContent">PostContent</label>
+        <input
+          type="text"
+          name="content"
+          ngModel
+          class="form-control"
+          id="postContent"
+          required
+        />
+      </div>
+
+      <button
+        class="btn btn-sm w-100 btn-info mt-4"
+        *ngIf="!isIsEditMode"
+        type="submit"
+      >
+        Add_Post
+      </button>
+
+      <button
+        class="btn btn-sm w-100 btn-success mt-4"
+        *ngIf="isIsEditMode"
+        type="submit"
+      >
+        Update_Post
+      </button>
+    </form>
+  </div>
+</div>

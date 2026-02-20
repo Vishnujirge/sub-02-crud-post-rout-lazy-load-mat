@@ -1,0 +1,32 @@
+.confirm-wrapper {
+  text-align: center;
+  padding: 20px;
+  width: 300px;
+}
+
+.icon {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.title {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.message {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.action-btns {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+button {
+  flex: 1;
+  border-radius: 20px;
+}

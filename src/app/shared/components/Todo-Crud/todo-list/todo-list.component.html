@@ -1,0 +1,19 @@
+<div class="card text-white bg-dark">
+  <div class="card-body">
+    <h3 class="text-center">Todo List</h3>
+    <ul class="list-group">
+      <li
+        *ngFor="let todo of todoArr; trackBy: trackById"
+        class="list-group-item mt-2 bg-dark border border-success text-white d-flex justify-content-between align-items-center"
+      >
+        <strong>{{ todo.todoItem }}</strong>
+        <div class="d-flex gap-2">
+          <button class="btn btn-sm btn-primary mr-2" (click)="onEdit(todo)">
+            Edit
+          </button>
+          <button class="btn btn-sm btn-danger" (click)="onRemove(todo.todoId)">Remove</button>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>

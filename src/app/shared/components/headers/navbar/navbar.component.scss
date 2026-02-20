@@ -1,0 +1,39 @@
+/* Base nav link */
+.navbar .nav-link {
+  position: relative;
+  color: #ffffff;
+  padding: 0.5rem 1rem;
+  transition: color 0.3s ease;
+}
+
+/* Hover + Active text color */
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: #28a745; // bootstrap green
+}
+
+/* Underline effect */
+.navbar .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background-color: #28a745;
+  transition: width 0.35s ease;
+}
+
+/* Hover underline animation */
+.navbar .nav-link:hover::after {
+  width: 100%;
+}
+
+/* Active route underline */
+.navbar .nav-link.active::after {
+  width: 100%;
+}
+
+.navbar .nav-item {
+  margin-left: 12px; // left side gap
+}
